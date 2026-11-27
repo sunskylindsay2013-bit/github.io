@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#3b7cff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="报价器">
+<link rel="manifest" href="data:application/manifest+json;base64,eyJuYW1lIjogIuWklui0uOaKpeS7t+iuoeeul+WZqCIsICJzaG9ydF9uYW1lIjogIuaKpeS7t+WZqCIsICJkZXNjcmlwdGlvbiI6ICLlpJbotLjmiJDmnKzliKnmtqbkuI7lpJrluIHnp43miqXku7fmnoHpgJ/moLjnrpciLCAic3RhcnRfdXJsIjogIi4iLCAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwgIm9yaWVudGF0aW9uIjogInBvcnRyYWl0IiwgImJhY2tncm91bmRfY29sb3IiOiAiI2Y1ZjdmYiIsICJ0aGVtZV9jb2xvciI6ICIjM2I3Y2ZmIiwgImljb25zIjogW3sic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIWnBaWGRDYjNnOUlqQWdNQ0ExTVRJZ05URXlJajRLUEdSbFpuTStQR3hwYm1WaGNrZHlZV1JwWlc1MElHbGtQU0puSWlCNE1UMGlNQ0lnZVRFOUlqQWlJSGd5UFNJeElpQjVNajBpTVNJK0NqeHpkRzl3SUc5bVpuTmxkRDBpTUNJZ2MzUnZjQzFqYjJ4dmNqMGlJek5pTjJObVppSXZQanh6ZEc5d0lHOW1abk5sZEQwaU1TSWdjM1J2Y0MxamIyeHZjajBpSXpJMU5qTmxZaUl2UGdvOEwyeHBibVZoY2tkeVlXUnBaVzUwUGp3dlpHVm1jejRLUEhKbFkzUWdkMmxrZEdnOUlqVXhNaUlnYUdWcFoyaDBQU0kxTVRJaUlISjRQU0l4TVRJaUlHWnBiR3c5SW5WeWJDZ2paeWtpTHo0S1BIQmhkR2dnWkQwaVRURTNOaUF4TmpnZ1RESTFOaUF5TlRBZ1RETXpOaUF4TmpnaUlITjBjbTlyWlQwaUkyWm1aaUlnYzNSeWIydGxMWGRwWkhSb1BTSXpOQ0lnYzNSeWIydGxMV3hwYm1WallYQTlJbkp2ZFc1a0lpQnpkSEp2YTJVdGJHbHVaV3B2YVc0OUluSnZkVzVrSWlCbWFXeHNQU0p1YjI1bElpOCtDanh3WVhSb0lHUTlJazB5TlRZZ01qVXdJRXd5TlRZZ016WXdJaUJ6ZEhKdmEyVTlJaU5tWm1ZaUlITjBjbTlyWlMxM2FXUjBhRDBpTXpRaUlITjBjbTlyWlMxc2FXNWxZMkZ3UFNKeWIzVnVaQ0l2UGdvOGNHRjBhQ0JrUFNKTk1qQTJJREk1TmlCTU16QTJJREk1TmlJZ2MzUnliMnRsUFNJalptWm1JaUJ6ZEhKdmEyVXRkMmxrZEdnOUlqTXdJaUJ6ZEhKdmEyVXRiR2x1WldOaGNEMGljbTkxYm1RaUx6NEtQSEJoZEdnZ1pEMGlUVEl3TmlBek5EUWdURE13TmlBek5EUWlJSE4wY205clpUMGlJMlptWmlJZ2MzUnliMnRsTFhkcFpIUm9QU0l6TUNJZ2MzUnliMnRsTFd4cGJtVmpZWEE5SW5KdmRXNWtJaTgrQ2p3dmMzWm5QZz09IiwgInNpemVzIjogIjE5MngxOTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55In0sIHsic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbDtiYXNlNjQsUEhOMlp5QjRiV3h1Y3owaWFIUjBjRG92TDNkM2R5NTNNeTV2Y21jdk1qQXdNQzl6ZG1jaUlIWnBaWGRDYjNnOUlqQWdNQ0ExTVRJZ05URXlJajRLUEdSbFpuTStQR3hwYm1WaGNrZHlZV1JwWlc1MElHbGtQU0puSWlCNE1UMGlNQ0lnZVRFOUlqQWlJSGd5UFNJeElpQjVNajBpTVNJK0NqeHpkRzl3SUc5bVpuTmxkRDBpTUNJZ2MzUnZjQzFqYjJ4dmNqMGlJek5pTjJObVppSXZQanh6ZEc5d0lHOW1abk5sZEQwaU1TSWdjM1J2Y0MxamIyeHZjajBpSXpJMU5qTmxZaUl2UGdvOEwyeHBibVZoY2tkeVlXUnBaVzUwUGp3dlpHVm1jejRLUEhKbFkzUWdkMmxrZEdnOUlqVXhNaUlnYUdWcFoyaDBQU0kxTVRJaUlISjRQU0l4TVRJaUlHWnBiR3c5SW5WeWJDZ2paeWtpTHo0S1BIQmhkR2dnWkQwaVRURTNOaUF4TmpnZ1RESTFOaUF5TlRBZ1RETXpOaUF4TmpnaUlITjBjbTlyWlQwaUkyWm1aaUlnYzNSeWIydGxMWGRwWkhSb1BTSXpOQ0lnYzNSeWIydGxMV3hwYm1WallYQTlJbkp2ZFc1a0lpQnpkSEp2YTJVdGJHbHVaV3B2YVc0OUluSnZkVzVrSWlCbWFXeHNQU0p1YjI1bElpOCtDanh3WVhSb0lHUTlJazB5TlRZZ01qVXdJRXd5TlRZZ016WXdJaUJ6ZEhKdmEyVTlJaU5tWm1ZaUlITjBjbTlyWlMxM2FXUjBhRDBpTXpRaUlITjBjbTlyWlMxc2FXNWxZMkZ3UFNKeWIzVnVaQ0l2UGdvOGNHRjBhQ0JrUFNKTk1qQTJJREk1TmlCTU16QTJJREk1TmlJZ2MzUnliMnRsUFNJalptWm1JaUJ6ZEhKdmEyVXRkMmxrZEdnOUlqTXdJaUJ6ZEhKdmEyVXRiR2x1WldOaGNEMGljbTkxYm1RaUx6NEtQSEJoZEdnZ1pEMGlUVEl3TmlBek5EUWdURE13TmlBek5EUWlJSE4wY205clpUMGlJMlptWmlJZ2MzUnliMnRsTFhkcFpIUm9QU0l6TUNJZ2MzUnliMnRsTFd4cGJtVmpZWEE5SW5KdmRXNWtJaTgrQ2p3dmMzWm5QZz09IiwgInNpemVzIjogIjUxMng1MTIiLCAidHlwZSI6ICJpbWFnZS9zdmcreG1sIiwgInB1cnBvc2UiOiAiYW55In1dfQ==">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNiN2NmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIvPgo8L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZykiLz4KPHBhdGggZD0iTTE3NiAxNjggTDI1NiAyNTAgTDMzNiAxNjgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIi8+CjxwYXRoIGQ9Ik0yNTYgMjUwIEwyNTYgMzYwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMzQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMjA2IDI5NiBMMzA2IDI5NiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTIwNiAzNDQgTDMwNiAzNDQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzNiN2NmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzI1NjNlYiIvPgo8L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjUxMiIgaGVpZ2h0PSI1MTIiIHJ4PSIxMTIiIGZpbGw9InVybCgjZykiLz4KPHBhdGggZD0iTTE3NiAxNjggTDI1NiAyNTAgTDMzNiAxNjgiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBmaWxsPSJub25lIi8+CjxwYXRoIGQ9Ik0yNTYgMjUwIEwyNTYgMzYwIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMzQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMjA2IDI5NiBMMzA2IDI5NiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjMwIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTIwNiAzNDQgTDMwNiAzNDQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPg==">
+<title>外贸报价计算器</title>
+<style>
+  :root{
+    --bg:#f5f7fb;--card:#ffffff;--primary:#3b7cff;--primary-soft:#eaf1ff;
+    --text:#1f2937;--sub:#6b7280;--line:#e5e7eb;--radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg);color:var(--text);min-height:100vh;
+    display:flex;justify-content:center;padding:24px 16px;
+  }
+  .wrap{width:100%;max-width:520px}
+  h1{font-size:22px;font-weight:700;margin-bottom:6px}
+  .tip{color:var(--sub);font-size:13px;margin-bottom:20px}
+  .card{
+    background:var(--card);border-radius:var(--radius);padding:22px;
+    box-shadow:0 4px 20px rgba(31,41,55,.06);margin-bottom:16px;
+  }
+  .seg{display:flex;gap:8px;margin-bottom:18px}
+  .seg button{
+    flex:1;padding:10px 0;border:1px solid var(--line);background:#fff;border-radius:10px;
+    font-size:14px;color:var(--sub);cursor:pointer;transition:all .15s;
+  }
+  .seg button.active{background:var(--primary);border-color:var(--primary);color:#fff}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+  @media(max-width:520px){.grid{grid-template-columns:1fr}}
+  .group{margin-bottom:18px}
+  .group:last-child{margin-bottom:0}
+  .group-title{font-size:12px;color:var(--sub);margin-bottom:10px;letter-spacing:.02em}
+  label{display:block;font-size:13px;color:var(--sub);margin-bottom:6px}
+  /* 输入框与单位分栏，避免符号与数字叠加重影 */
+  .input-row{display:flex;align-items:center;gap:8px}
+  .input-row .input-wrap{flex:1;position:relative}
+  input,select{
+    width:100%;padding:11px 14px;font-size:16px;border:1px solid var(--line);
+    border-radius:10px;background:#fff;outline:none;transition:border-color .15s;
+  }
+  input{text-align:right;font-variant-numeric:tabular-nums}
+  input[type=number]{-moz-appearance:textfield;appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,
+  input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(59,124,255,.12)}
+  .unit{
+    flex-shrink:0;min-width:40px;height:43px;padding:0 10px;display:flex;align-items:center;justify-content:center;
+    border:1px solid var(--line);border-radius:10px;background:#f5f7fb;color:var(--sub);font-size:14px;
+  }
+  .formula{
+    margin-top:14px;padding:11px 13px;background:var(--primary-soft);border-radius:10px;
+    font-size:13px;color:var(--primary);line-height:1.7;
+  }
+  .cost-sum{margin-top:14px;font-size:14px;color:var(--sub);display:flex;justify-content:space-between}
+  .cost-sum b{color:var(--text)}
+  .result-box{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;padding:14px 0 4px}
+  .result-main{font-size:30px;font-weight:700;color:var(--primary)}
+  .result-main .cur{font-size:17px;color:var(--sub);font-weight:500;margin-right:6px}
+  .result-sub{font-size:13px;color:var(--sub)}
+  .pick-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:end}
+  @media(max-width:520px){.pick-row{grid-template-columns:1fr}}
+  .quote{
+    margin-top:16px;padding:18px;border-radius:12px;background:var(--primary-soft);
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  }
+  .quote .label{font-size:13px;color:var(--sub)}
+  .quote .price{font-size:28px;font-weight:700;color:var(--primary)}
+  .reset{
+    margin-top:14px;padding:9px 15px;border:1px solid var(--line);background:#fff;
+    border-radius:10px;font-size:13px;color:var(--sub);cursor:pointer;
+  }
+  .reset:hover{border-color:var(--primary);color:var(--primary)}
+  .note{font-size:12px;color:var(--sub);margin-top:10px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>💰 外贸报价计算器</h1>
+  <p class="tip">一般产品 / 定制产品两种成本口径，填完自动算利润和外币报价。</p>
+
+  <!-- 模式切换 -->
+  <div class="card">
+    <div class="seg">
+      <button id="modeNormal" class="active" type="button">一般产品</button>
+      <button id="modeCustom" type="button">定制产品</button>
+    </div>
+
+    <!-- 一般产品成本 -->
+    <div id="panelNormal">
+      <div class="group">
+        <div class="group-title">产品与运费</div>
+        <div class="grid">
+          <div>
+            <label>产品成本</label>
+            <div class="input-row">
+              <div class="input-wrap"><input type="number" id="n_product" min="0" step="0.01" value="0"></div>
+              <div class="unit">¥</div>
+            </div>
+          </div>
+          <div>
+            <label>运费成本</label>
+            <div class="input-row">
+              <div class="input-wrap"><input type="number" id="n_freight" min="0" step="0.01" value="0"></div>
+              <div class="unit">¥</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="grid">
+          <div>
+            <label>利润率</label>
+            <div class="input-row">
+              <div class="input-wrap"><input type="number" id="n_profit" min="0" step="1" value="20"></div>
+              <div class="unit">%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 定制产品成本 -->
+    <div id="panelCustom" style="display:none">
+      <div class="group">
+        <div class="group-title">包装成本</div>
+        <div class="grid">
+          <div>
+            <label>定制包装成本</label>
+            <div class="input-row">
+              <div class="input-wrap"><input type="number" id="c_pack" min="0" step="0.01" value="0"></div>
+              <div class="unit">¥</div>
+            </div>
+          </div>
+          <div>
+            <label>包装运费成本</label>
+            <div class="input-row">
+              <div class="input-wrap"><input type="number" id="c_packfreight" min="0" step="0.01" value="0"></div>
+              <div class="unit">¥</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="group">
+        <div class="group-title">产品与其他</div>
+        <div class="grid">
+          <div>
+            <label>定制产品成本</label>
+            <div class="input-row">
+              <div class="input-wrap"><input type="number" id="c_product" min="0" step="0.01" value="0"></div>
+              <div class="unit">¥</div>
+            </div>
+          </div>
+          <div>
+            <label>运费成本</label>
+            <div class="input-row">
+              <div class="input-wrap"><input type="number" id="c_freight" min="0" step="0.01" value="0"></div>
+              <div class="unit">¥</div>
+            </div>
+          </div>
+          <div>
+            <label>其他费用</label>
+            <div class="input-row">
+              <div class="input-wrap"><input type="number" id="c_other" min="0" step="0.01" value="0"></div>
+              <div class="unit">¥</div>
+            </div>
+          </div>
+          <div>
+            <label>利润率</label>
+            <div class="input-row">
+              <div class="input-wrap"><input type="number" id="c_profit" min="0" step="1" value="20"></div>
+              <div class="unit">%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cost-sum">
+      <span>成本合计</span><b>¥<span id="costSum">0.00</span></b>
+    </div>
+    <div class="formula">
+      报价 = 计入成本 ×（1 + 利润率%）；外币报价 = 人民币报价 ÷ 汇率
+    </div>
+
+    <div class="result-box">
+      <div class="result-main"><span class="cur">¥</span><span id="cnyPrice">—</span></div>
+      <div class="result-sub">含利润人民币报价 ｜ 利润额：¥<span id="profitAmt">—</span></div>
+    </div>
+  </div>
+
+  <!-- 币种选择与报价 -->
+  <div class="card">
+    <div class="pick-row">
+      <div>
+        <label>选择报价币种</label>
+        <select id="curSel"></select>
+      </div>
+      <div>
+        <label>汇率（1 外币 = ¥）</label>
+        <div class="input-row">
+          <div class="input-wrap"><input type="number" id="rate" step="0.0001" min="0"></div>
+          <div class="unit">¥</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote">
+      <div class="label" id="curName">—</div>
+      <div class="price" id="outPrice">—</div>
+    </div>
+
+    <p class="note">* 汇率为参考牌价，可按当天银行/结汇牌价修改；JPY 按「1 日元兑人民币」列示。</p>
+    <button class="reset" id="resetRate">↺ 恢复默认汇率</button>
+  </div>
+</div>
+
+<script>
+const DEFAULT_RATES = [
+  { code:"USD", name:"美元",   symbol:"$",  rate:7.18 },
+  { code:"EUR", name:"欧元",   symbol:"€",  rate:7.86 },
+  { code:"GBP", name:"英镑",   symbol:"£",  rate:9.12 },
+  { code:"JPY", name:"日元",   symbol:"¥",  rate:0.0485 },
+  { code:"HKD", name:"港币",   symbol:"HK$", rate:0.92 },
+  { code:"AUD", name:"澳元",   symbol:"A$", rate:4.72 },
+  { code:"CAD", name:"加元",   symbol:"C$", rate:5.24 },
+  { code:"SGD", name:"新加坡元",symbol:"S$", rate:5.36 },
+];
+
+let rates = DEFAULT_RATES.map(r => ({...r}));
+let curIndex = 0;
+let mode = "normal";
+
+const $ = id => document.getElementById(id);
+const num = id => parseFloat($(id).value) || 0;
+
+function fmt(n, digits=2){
+  if(!isFinite(n)) return "—";
+  return n.toLocaleString("zh-CN",{minimumFractionDigits:digits,maximumFractionDigits:digits});
+}
+
+function setMode(m){
+  mode = m;
+  $("modeNormal").classList.toggle("active", m==="normal");
+  $("modeCustom").classList.toggle("active", m==="custom");
+  $("panelNormal").style.display = m==="normal" ? "block" : "none";
+  $("panelCustom").style.display = m==="custom" ? "block" : "none";
+  calc();
+}
+
+function getCost(){
+  if(mode === "normal"){
+    return num("n_product") + num("n_freight");
+  }
+  return num("c_pack") + num("c_packfreight") + num("c_product") + num("c_freight") + num("c_other");
+}
+
+function getProfitPct(){
+  return mode === "normal" ? num("n_profit") : num("c_profit");
+}
+
+function fillSelect(){
+  $("curSel").innerHTML = "";
+  rates.forEach((r, i) => {
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = `${r.code} ${r.name}`;
+    $("curSel").appendChild(opt);
+  });
+  $("curSel").value = curIndex;
+}
+
+function calc(){
+  const baseCost = getCost();
+  const profitPct = getProfitPct();
+  const cnyPrice = baseCost * (1 + profitPct/100);
+  const profitAmt = cnyPrice - baseCost;
+
+  $("costSum").textContent = fmt(baseCost);
+  $("cnyPrice").textContent = fmt(cnyPrice);
+  $("profitAmt").textContent = fmt(profitAmt);
+
+  const r = rates[curIndex];
+  $("curName").textContent = `${r.code} ${r.name} 报价`;
+  const out = r.rate > 0 ? cnyPrice / r.rate : NaN;
+  $("outPrice").textContent = r.symbol + " " + fmt(out, r.code==="JPY" ? 0 : 2);
+}
+
+$("modeNormal").addEventListener("click", () => setMode("normal"));
+$("modeCustom").addEventListener("click", () => setMode("custom"));
+
+$("curSel").addEventListener("change", e => {
+  curIndex = parseInt(e.target.value, 10);
+  $("rate").value = rates[curIndex].rate;
+  calc();
+});
+$("rate").addEventListener("input", () => {
+  rates[curIndex].rate = parseFloat($("rate").value) || 0;
+  calc();
+});
+$("resetRate").addEventListener("click", () => {
+  rates = DEFAULT_RATES.map(r => ({...r}));
+  $("rate").value = rates[curIndex].rate;
+  calc();
+});
+
+["n_product","n_freight","n_profit","c_pack","c_packfreight","c_product","c_freight","c_other","c_profit"]
+  .forEach(id => $(id).addEventListener("input", calc));
+
+fillSelect();
+$("rate").value = rates[curIndex].rate;
+calc();
+
+// 离线缓存（部署到 https 后生效；本地 file:// 下静默跳过）
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  const swCode = `
+    const CACHE="quote-v1";
+    self.addEventListener("install", e => { self.skipWaiting(); });
+    self.addEventListener("fetch", e => {
+      e.respondWith(
+        caches.open(CACHE).then(async c => {
+          const cached = await c.match(e.request);
+          const net = fetch(e.request).then(res => { c.put(e.request, res.clone()); return res; });
+          return cached || net;
+        }).catch(() => c.match(e.request))
+      );
+    });
+  `;
+  const blob = new Blob([swCode], {type:"text/javascript"});
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(() => {});
+}
+</script>
+</body>
+</html>
